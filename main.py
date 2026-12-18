@@ -19,6 +19,7 @@ def main():
         print(f"{dt}")
         screen.fill("black")
         player_shape.draw(screen)
+        player_shape.update(dt)
         pygame.display.flip()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:

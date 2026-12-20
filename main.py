@@ -1,9 +1,11 @@
-import pygame
+import pygame, sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from circleshape import CircleShape
+from shot import Shot
 
 def main():
     pygame.init()
@@ -15,6 +17,7 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # creates the container field for the Player class
     Player.containers = (updatable, drawable)
@@ -24,6 +27,9 @@ def main():
 
     # creates the containers fields for the AsteroidField class
     AsteroidField.containers = (updatable)
+
+    # creates the containers fields for the Shot Class
+    Shot.containers = (shots, drawable, updatable)
 
     # object class initializations
     player_shape = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
@@ -38,6 +44,20 @@ def main():
         print(f"{dt}")
         screen.fill("black")
         updatable.update(dt)
+
+        # iterate and if our player collides with object - end game.
+        for a in asteroids:
+            if player_shape.collide_with(a):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
+        # shot and collision loop
+        for a in asteroids:
+            for b in shots:
+                if b.collide_with(a):
+                    log_event("asteroid_shot")
+                    pygame.sprite.Sprite.kill(a)
+        # for loop tp close game screen
         for sprite in drawable:
             sprite.draw(screen)
         pygame.display.flip()

@@ -32,7 +32,7 @@ def main():
     Shot.containers = (shots, drawable, updatable)
 
     # object class initializations
-    player_shape = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     astroidfield = AsteroidField()
 
     # main game loop
@@ -46,17 +46,17 @@ def main():
         updatable.update(dt)
 
         # iterate and if our player collides with object - end game.
-        for a in asteroids:
-            if player_shape.collide_with(a):
+        for asteroid in asteroids:
+            if player.collide_with(asteroid):
                 log_event("player_hit")
                 print("Game Over!")
                 sys.exit()
         # shot and collision loop
-        for a in asteroids:
-            for b in shots:
-                if b.collide_with(a):
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collide_with(asteroid):
                     log_event("asteroid_shot")
-                    a.split()
+                    asteroid.split()
         # for loop tp close game screen
         for sprite in drawable:
             sprite.draw(screen)

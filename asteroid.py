@@ -21,10 +21,10 @@ class Asteroid(CircleShape):
         log_event("asteroid_split")
         # generate random angle between 20 and 50
         rand_num = random.uniform(20, 50)
-        vector2 = self.velocity.rotate(rand_num)
-        negative_vector2 = self.velocity.rotate(-rand_num)
+        first_velocity = self.velocity.rotate(rand_num)
+        negative_vector_two = self.velocity.rotate(-rand_num)
         new_radius = self.radius - ASTEROID_MIN_RADIUS
-        asteroid2 = Asteroid(self.position.x, self.position.y, new_radius)
-        asteroid3 = Asteroid(self.position.x, self.position.y, new_radius)
-        asteroid2.velocity = vector2 * 1.2
-        asteroid3.velocity = negative_vector2 * 1.2
+        first_asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+        second_asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+        first_asteroid.velocity = first_velocity * 1.2
+        second_asteroid.velocity = negative_vector_two * 1.2
